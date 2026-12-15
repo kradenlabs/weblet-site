@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Weblet — a quiet Windows browser. Top tabs or side tabs, a minimal toolbar, and a new tab page that's yours.">
+<title>Weblet — A quieter way to browse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23202225'/%3E%3Cpath d='M12 20l7 24 6-16 7 16 7-24' fill='none' stroke='%23eff0f2' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════ Nav · Apple-thin, frosted ══════════ -->
+<header class="nav" id="topnav">
+  <a class="brand" href="#overview" aria-label="Weblet home">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 20l7 24 6-16 7 16 7-24" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span>Weblet</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="#overview">Overview</a>
+    <a href="#features">Features</a>
+    <a href="#shortcuts">Shortcuts</a>
+    <a href="https://github.com/kradenlabs/weblet/releases/download/weblet-0.1.0/Weblet_0.1.0_x64-setup.exe" class="nav-cta">Download</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main>
+<!-- ══════════ Hero ══════════ -->
+<section class="hero" id="overview">
+  <p class="eyebrow reveal">Weblet <span class="badge">Preview</span></p>
+  <h1 class="reveal">A quieter way<br><span class="dim">to browse the web.</span></h1>
+  <p class="lede reveal">Top tabs or side tabs. A toolbar that stays minimal.<br class="wide"> A new tab page that&rsquo;s yours.<br>
+  Weblet is a small Windows browser with Drift&rsquo;s charcoal soul and Apple&rsquo;s clarity.</p>
+  <div class="hero-actions reveal">
+    <a class="btn-pill btn-white" href="https://github.com/kradenlabs/weblet/releases/download/weblet-0.1.0/Weblet_0.1.0_x64-setup.exe">Download for Windows</a>
+    <a class="link-chevron" href="#features">Explore features</a>
+  </div>
+  <p class="fineprint reveal">64-bit Windows &middot; WebView2 &middot; No account &middot; No noise</p>
+
+  <!-- ══════════ Browser mockup · it IS the product shot ══════════ -->
+  <div class="browser-wrap reveal">
+    <div class="browser" id="browser" data-layout="top">
+
+      <!-- Window chrome (Drift frame) -->
+      <div class="chrome">
+        <div class="tabstrip">
+          <div class="tabs" role="tablist" aria-label="Tabs">
+            <button class="tab active" data-tab="newtab" role="tab" aria-selected="true">
+              <span class="fav fav-w">W</span><span class="tab-title">New tab</span>
+              <span class="tab-x" aria-hidden="true">&times;</span>
+            </button>
+            <button class="tab" data-tab="article" role="tab" aria-selected="false">
+              <span class="fav fav-a">A</span><span class="tab-title">The quiet web</span>
+              <span class="tab-x" aria-hidden="true">&times;</span>
+            </button>
+            <button class="tab" data-tab="settings" role="tab" aria-selected="false">
+              <span class="fav fav-s">&#9881;</span><span class="tab-title">Settings</span>
+              <span class="tab-x" aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <button class="icon-btn newtab-btn" id="newTabBtn" aria-label="New tab" title="New tab">
+            <svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <div class="win-controls" aria-hidden="true">
+            <span>&minus;</span><span>&#9634;</span><span class="win-close">&times;</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="icon-btn" id="backBtn" aria-label="Back"><svg viewBox="0 0 20 20" width="17" height="17"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" id="fwdBtn" aria-label="Forward" disabled><svg viewBox="0 0 20 20" width="17" height="17"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" id="reloadBtn" aria-label="Reload"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M16 10a6 6 0 1 1-1.8-4.3M16.2 3.4v3h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" id="homeBtn" aria-label="Home — new tab page"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M3.5 9.5L10 4l6.5 5.5M5.5 8.5V16h9V8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <form class="address" id="addressForm" autocomplete="off">
+            <svg class="addr-lock" viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><rect x="4.5" y="9" width="11" height="7.5" rx="1.8" fill="#aaafb6"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="#aaafb6" stroke-width="1.8"/></svg>
+            <input id="addressInput" type="text" value="weblet://new-tab" aria-label="Address and search field" spellcheck="false">
+            <button class="icon-btn addr-star" type="button" aria-label="Bookmark this tab" id="starBtn">
+              <svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3.2l1.9 3.9 4.3.6-3.1 3 .7 4.3L10 13l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+          <button class="icon-btn" aria-label="More"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/></svg></button>
+        </div>
+      </div>
+
+      <div class="browser-body">
+        <!-- Side rail (visible in side-tabs layout) -->
+        <aside class="rail" aria-label="Side tabs">
+          <div class="rail-tabs">
+            <button class="rail-tab active" data-tab="newtab"><span class="fav fav-w">W</span><span>New tab</span><span class="tab-x">&times;</span></button>
+            <button class="rail-tab" data-tab="article"><span class="fav fav-a">A</span><span>The quiet web</span><span class="tab-x">&times;</span></button>
+            <button class="rail-tab" data-tab="settings"><span class="fav fav-s">&#9881;</span><span>Settings</span><span class="tab-x">&times;</span></button>
+          </div>
+          <button class="rail-new" id="railNewBtn" aria-label="New tab"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </aside>
+
+        <!-- Viewport · Drift's 13px panel radius -->
+        <div class="viewport" id="viewport">
+          <div class="page page-newtab active" data-page="newtab">
+            <div class="ntp">
+              <p class="ntp-clock"><span id="ntpDate">Tuesday, December 15</span><span class="ntp-time" id="ntpTime">9:41 AM</span></p>
+              <h2 class="ntp-greet" id="ntpGreeting">Good evening.</h2>
+              <form class="ntp-search" id="ntpSearch">
+                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="9" cy="9" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="ntpInput" type="text" placeholder="Search or enter address" aria-label="Search or enter address">
+              </form>
+              <div class="shortcuts" id="shortcutRow" aria-label="Shortcuts"></div>
+            </div>
+          </div>
+
+          <div class="page page-article" data-page="article">
+            <article class="fake-article">
+              <p class="fa-kicker">The quiet web</p>
+              <h3>Software that respects<br>your attention.</h3>
+              <p class="fa-dek">No feeds shouting for you. No tabs multiplying in the dark.
+              Just the page you opened, at the size you like, framed by chrome that knows when to disappear.</p>
+              <div class="fa-lines" aria-hidden="true"><span style="width:92%"></span><span style="width:100%"></span><span style="width:86%"></span><span style="width:64%"></span></div>
+              <p class="fa-dek">Weblet inherits Drift&rsquo;s restraint: neutral charcoal, filled focus states,
+              and typography that carries the hierarchy &mdash; so all that&rsquo;s left is the reading.</p>
+              <blockquote>&ldquo;The best browser chrome is the chrome you stop noticing.&rdquo;</blockquote>
+            </article>
+          </div>
+
+          <div class="page page-split" data-page="split">
+            <div class="split-pane">
+              <p class="sp-head"><span class="fav fav-a">A</span> The quiet web</p>
+              <h4>Software that respects your attention.</h4>
+              <div class="fa-lines"><span style="width:94%"></span><span style="width:100%"></span><span style="width:78%"></span><span style="width:88%"></span><span style="width:52%"></span></div>
+            </div>
+            <div class="split-pane split-b">
+              <p class="sp-head"><span class="fav fav-w">W</span> New tab</p>
+              <p class="sp-clock" id="spClock">9:41</p>
+              <p class="sp-greet" id="spGreeting">Good evening.</p>
+              <div class="fa-lines light"><span style="width:60%"></span><span style="width:84%"></span><span style="width:70%"></span></div>
+            </div>
+          </div>
+
+          <div class="page page-settings" data-page="settings">
+            <div class="mini-settings">
+              <aside class="ms-side">
+                <p class="ms-title">Settings</p>
+                <button class="ms-row sel">Appearance</button>
+                <button class="ms-row">Browsing</button>
+                <button class="ms-row">Extensions</button>
+                <button class="ms-row">About</button>
+              </aside>
+              <div class="ms-main">
+                <div class="ms-group">
+                  <p class="ms-label">Tab position</p>
+                  <div class="segmented small" role="group" aria-label="Tab position">
+                    <button data-set-layout="top" class="seg-btn active">Top</button>
+                    <button data-set-layout="side" class="seg-btn">Side</button>
+                  </div>
+                </div>
+                <div class="ms-group">
+                  <p class="ms-label">Wallpaper tint</p>
+                  <div class="swatch-row" id="msSwatches"></div>
+                </div>
+                <div class="ms-group">
+                  <p class="ms-label">New tab greeting</p>
+                  <div class="segmented small" aria-label="Greeting style">
+                    <button class="seg-btn active" data-greet="time">Time of day</button>
+                    <button class="seg-btn" data-greet="wordmark">Weblet</button>
+                  </div>
+                </div>
+                <p class="ms-note" id="msNote">Frame <code id="msHex">#202225</code> &middot; tinted from your wallpaper, the Drift way.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="page page-search" data-page="search">
+            <div class="search-results">
+              <p class="sr-query" id="srQuery"></p>
+              <div id="srList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo controls · live, like the real thing -->
+    <div class="demo-controls">
+      <div class="segmented" role="group" aria-label="Preview page">
+        <button class="seg-btn active" data-view="newtab">New tab</button>
+        <button class="seg-btn" data-view="article">Article</button>
+        <button class="seg-btn" data-view="split">Split view</button>
+        <button class="seg-btn" data-view="settings">Settings</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Tab layout">
+        <button class="seg-btn active" data-layout-btn="top">Top tabs</button>
+        <button class="seg-btn" data-layout-btn="side">Side tabs</button>
+      </div>
+      <div class="tint-picker">
+        <span class="tint-label">Wallpaper tint</span>
+        <div class="swatch-row" id="tintSwatches" role="group" aria-label="Wallpaper tint"></div>
+        <code id="tintHex">#202225</code>
+      </div>
+    </div>
+    <p class="demo-hint">This preview is live &mdash; switch tabs, use the address bar, flip to side tabs, retint the chrome.</p>
+  </div>
+</section>
+
+<!-- ══════════ Features · Apple light section ══════════ -->
+<section class="section light" id="features">
+  <div class="wrap">
+    <h2 class="reveal">Everything you need.<br><span class="dim-l">Nothing you don&rsquo;t.</span></h2>
+    <p class="section-sub reveal">Weblet takes Drift&rsquo;s blueprint &mdash; a small, honest browser &mdash; and asks less of you at every step.</p>
+
+    <div class="bento">
+      <article class="tile tile-wide reveal">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M7 5v4.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Tabs, your way.</h3>
+        <p>Across the top or along the side. A dense, restrained tab strip with real favicons, a letter when there isn&rsquo;t one, and Home beside the tabs &mdash; right where your thumb expects it.</p>
+        <div class="tile-demo-tabs" aria-hidden="true"><span class="on"></span><span></span><span></span><span class="plus">+</span></div>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4v16" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Split view.</h3>
+        <p>Two pages, side by side. Compare, draft, or watch &mdash; without alt-tabbing your afternoon away.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Sleep tabs.</h3>
+        <p>Unload a page to free memory. Weblet keeps your tab list exactly where you left it, and wakes pages on demand.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13h3v3h-3zM17 17h3v3h-3z" fill="currentColor"/></svg></div>
+        <h3>QR, scanned locally.</h3>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> and drag around any code on the page. Decoded on your machine, reviewed by you, opened only when you say so.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9l-4.8 2.5.9-5.4L4.2 9.2l5.4-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Extensions welcome.</h3>
+        <p>Load Chrome extensions from the Web Store or a folder. Content scripts and background pages run; popups get their own small window.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg></div>
+        <h3>Yours, on your machine.</h3>
+        <p>No account required. Import bookmarks from an HTML export, and back up cookies as encrypted <code>.ckz</code> files &mdash; protected by Windows Hello or a PIN.</p>
+      </article>
+
+      <article class="tile tile-wide reveal">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>A new tab that&rsquo;s actually yours.</h3>
+        <p>Date and time above a short greeting, a search field, and shortcuts with real favicons &mdash; no tiles, no noise, no sponsored anything. Hover to remove, <code>+</code> to add, wallpaper blurred or sharp, exactly as you like it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ Shortcuts ══════════ -->
+<section class="section light" id="shortcuts">
+  <div class="wrap narrow">
+    <h2 class="reveal">Fast hands,<br><span class="dim-l">happy browser.</span></h2>
+    <div class="keys reveal">
+      <div class="key-row"><span>Scan a QR code on this page</span><span class="kbd-set"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Y</kbd></span></div>
+      <div class="key-row"><span>Jump to the address field</span><span class="kbd-set"><kbd>Ctrl</kbd><kbd>L</kbd></span></div>
+      <div class="key-row"><span>New tab</span><span class="kbd-set"><kbd>Ctrl</kbd><kbd>T</kbd></span></div>
+      <div class="key-row"><span>Close tab</span><span class="kbd-set"><kbd>Ctrl</kbd><kbd>W</kbd></span></div>
+      <div class="key-row"><span>Clean link / page zoom</span><span>Right-click the tab</span></div>
+      <div class="key-row"><span>Split view &amp; Sleep Tab</span><span>From the tab menu</span></div>
+    </div>
+    <p class="section-sub reveal" style="margin-top:28px">Familiar shortcuts stay familiar. Anything new is one drag, one menu, or one keystroke away.</p>
+  </div>
+</section>
+
+<!-- ══════════ Download ══════════ -->
+<section class="section black download" id="download">
+  <div class="wrap center">
+    <span class="logo big reveal" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 20l7 24 6-16 7 16 7-24" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h2 class="reveal">Get Weblet.</h2>
+    <p class="lede on-dark reveal">Small footprint. Calm chrome. Your tabs, your wallpaper, your rules.</p>
+    <div class="hero-actions reveal">
+      <a class="btn-pill btn-white" href="https://github.com/kradenlabs/weblet/releases/download/weblet-0.1.0/Weblet_0.1.0_x64-setup.exe">Download for Windows</a>
+      <a class="link-chevron" href="https://github.com/mipsofc/drift" target="_blank" rel="noopener">Inspired by Drift on GitHub</a>
+    </div>
+    <ul class="reqs reveal">
+      <li><strong>Windows</strong><span>10 or 11 &middot; 64-bit</span></li>
+      <li><strong>Runtime</strong><span>WebView2 (included with Windows)</span></li>
+      <li><strong>Status</strong><span>Early preview &mdash; not yet audited as a daily browser</span></li>
+    </ul>
+    <p class="fineprint reveal">Preview installers may be unsigned. Verify the download from the official release page before running it.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand foot" href="#overview"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 20l7 24 6-16 7 16 7-24" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Weblet</span></a>
+      <p class="foot-note">A small browser with a quiet chrome.</p>
+    </div>
+    <nav aria-label="Site">
+      <p>Explore</p><a href="#overview">Overview</a><a href="#features">Features</a><a href="#shortcuts">Shortcuts</a>
+    </nav>
+    <nav aria-label="Project">
+      <p>Project</p><a href="https://github.com/kradenlabs/weblet/releases/download/weblet-0.1.0/Weblet_0.1.0_x64-setup.exe">Download</a><a href="https://github.com/mipsofc/drift" target="_blank" rel="noopener">Drift on GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>Weblet is an independent preview inspired by <a href="https://github.com/mipsofc/drift" target="_blank" rel="noopener">Drift</a> (MIT Licensed). Not affiliated with Apple Inc. Apple, Safari, and SF Pro are trademarks of their respective owners; type here uses your system font stack.</p>
+    <p>Copyright &copy; <span id="year"></span> Weblet. Made to be ignored, beautifully.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
